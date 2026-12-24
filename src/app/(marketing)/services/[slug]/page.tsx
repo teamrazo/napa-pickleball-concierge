@@ -7,7 +7,7 @@ import { ServiceCard } from "@/components/site/service-card";
 import { TrustBar } from "@/components/site/trust-bar";
 import { Badge } from "@/components/ui/badge";
 import { buildMetadata } from "@/lib/metadata";
-import { getServiceBySlug, services, siteUrl } from "@/lib/site-data";
+import { contactEmail, getServiceBySlug, services, siteUrl } from "@/lib/site-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -46,7 +46,7 @@ export default async function ServicePage({ params }: PageProps) {
     provider: {
       "@type": "LocalBusiness",
       name: "Napa Concierge",
-      email: "info@napasonomawinecountryconcierge.com",
+      email: contactEmail,
       url: siteUrl,
     },
   };
@@ -55,13 +55,13 @@ export default async function ServicePage({ params }: PageProps) {
     <main id="main-content">
       <JsonLd data={jsonLd} />
 
-      {/* HERO — full viewport with real photo background */}
+      {/* HERO: full viewport with real photo background */}
       <section className="relative min-h-[100dvh] flex items-center">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
           <Image
             src={service.image}
-            alt={service.name}
+            alt={service.imageAlt}
             fill
             priority
             className="object-cover"
@@ -110,13 +110,12 @@ export default async function ServicePage({ params }: PageProps) {
                 </ul>
               </div>
 
-              {/* Testimonial */}
-              <blockquote className="border-l-2 border-[#C9A84C] pl-4">
-                <p className="text-sm text-white/68 italic leading-relaxed">&ldquo;{service.testimonial.quote}&rdquo;</p>
-                <footer className="mt-2 text-xs text-white/45">
-                  &mdash; {service.testimonial.name}, {service.testimonial.context}
-                </footer>
-              </blockquote>
+              <p className="text-sm text-white/75">
+                Call or email us today for a free quote on pricing:{" "}
+                <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
+                  {contactEmail}
+                </a>
+              </p>
             </div>
 
             {/* Right: form */}
@@ -132,7 +131,7 @@ export default async function ServicePage({ params }: PageProps) {
 
         <TrustBar
           className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/22 px-6 py-4 text-white"
-          items={["Napa & Sonoma Wine Country", "Locally Curated", "Book in 24 Hours"]}
+          items={["Napa and Sonoma Wine Country", "Over 17 years of experience", "Contact us for pricing"]}
         />
       </section>
 

@@ -5,7 +5,7 @@ type TrustBarProps = {
   items?: string[];
 };
 
-const defaultItems = ["Napa & Sonoma Wine Country", "Locally Curated", "24-Hour Response"];
+const defaultItems = ["Napa and Sonoma Wine Country", "Over 17 years of experience", "Contact us for pricing"];
 
 export function TrustBar({ className, items = defaultItems }: TrustBarProps) {
   return (

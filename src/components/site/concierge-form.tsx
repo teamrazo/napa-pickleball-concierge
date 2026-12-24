@@ -4,6 +4,7 @@ import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { contactEmail } from "@/lib/site-data";
 
 interface ConciergeFormProps {
   service?: string;
@@ -39,7 +40,7 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
     }
   };
 
-  // Unified styling — dark vs light mode variants
+  // Unified styling for dark vs light mode variants
   const labelClass = "block text-xs font-semibold uppercase tracking-widest mb-1 " +
     (dark ? "text-foreground/65" : "text-white/70");
 
@@ -70,7 +71,7 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
           You&apos;re on our list.
         </p>
         <p className={`text-sm leading-6 ${dark ? "text-foreground/60" : "text-white/75"}`}>
-          Our concierge team will reach out within 24 hours to start planning your Wine Country experience.
+          Our concierge team will reach out to start planning your Wine Country experience.
         </p>
       </div>
     );
@@ -144,7 +145,7 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
       )}
 
       {status === "error" && (
-        <p className={errorClass}>Something went wrong. Please try again or email info@napasonomawinecountryconcierge.com.</p>
+        <p className={errorClass}>Something went wrong. Please try again or email {contactEmail}.</p>
       )}
 
       <Button
@@ -154,10 +155,10 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
         className="w-full btn-bounce gap-2"
       >
         <Send className="size-4" />
-        {status === "loading" ? "Sending…" : "Plan My Wine Country Experience"}
+        {status === "loading" ? "Sending..." : "Plan My Wine Country Experience"}
       </Button>
 
-      <p className={subtextClass}>No obligation. Our team responds within 24 hours.</p>
+      <p className={subtextClass}>No obligation. Email {contactEmail} with any questions.</p>
     </form>
   );
 }
