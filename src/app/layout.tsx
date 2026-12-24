@@ -21,17 +21,17 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Napa Valley Concierge | Napa Concierge",
-    template: "%s | Napa Valley Concierge",
+    default: "Napa and Sonoma Wine Country Concierge | Napa Concierge",
+    template: "%s | Napa Concierge",
   },
   description:
-    "Curated Napa Valley concierge planning for wine tours, restaurants, airport pickup, pickleball, and signature local experiences.",
+    "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience. Contact us today for a free quote on pricing.",
   applicationName: "Napa Concierge",
   keywords: [
     "Napa Valley concierge",
-    "Napa wine tours",
-    "Carneros Inn pickleball",
-    "Napa lifestyle concierge",
+    "Sonoma concierge",
+    "Napa wine tasting bookings",
+    "Wine Country concierge",
   ],
 };
 

@@ -11,7 +11,7 @@ export default function NotFound() {
         Page Not Found
       </span>
       <h1 className="font-display max-w-2xl text-4xl font-semibold text-balance text-foreground md:text-6xl">
-        Napa still has the itinerary. This page just missed the pickup.
+        This page is not available.
       </h1>
       <p className="max-w-xl text-lg leading-8 text-muted-foreground">
         Head back to the concierge desk, browse the service menu, or book a call and let our concierge team point

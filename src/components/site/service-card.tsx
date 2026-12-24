@@ -1,34 +1,33 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Plane, Building2, UtensilsCrossed, Train, Bike, Wind, Waves, Wine, Activity, Mountain, Car, Home, MapPin } from "lucide-react";
+import { ArrowRight, Building2, UtensilsCrossed, Wind, Waves, Wine, Car, Home, MapPin, ShoppingBasket, Heart, Sparkles, ChefHat, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/lib/site-data";
 
 const serviceIcons: Record<string, React.ElementType> = {
-  "airport-pickup":           Plane,
-  "car-services":             Car,
-  "hotel-reservations":       Building2,
-  "restaurant-bookings":      UtensilsCrossed,
-  "wine-tours":               Wine,
-  "private-cave-experiences": MapPin,
-  "wine-train":               Train,
-  "airbnb-vrbo-services":     Home,
-  "boat-rides":               Waves,
-  "bicycle-rides":            Bike,
-  "balloon-rides":            Wind,
-  "pickleball-carneros":      Activity,
-  "hiking-trails":            Mountain,
+  "car-services": Car,
+  "suggested-itineraries": CalendarDays,
+  "wine-tastings": Wine,
+  "dinner-reservations": UtensilsCrossed,
+  "picnic-bookings": UtensilsCrossed,
+  "grocery-shopping": ShoppingBasket,
+  "marriage-proposals": Heart,
+  "lodging-recommendations": Building2,
+  "spa-treatments": Sparkles,
+  "balloon-rides": Wind,
+  "river-excursions": Waves,
+  "chef-experiences": ChefHat,
 };
 
 export function ServiceCard({ service, className }: { service: Service; className?: string }) {
-  const Icon = serviceIcons[service.slug] ?? Wine;
+  const Icon = serviceIcons[service.slug] ?? MapPin;
   return (
     <div className={cn("glass-card rounded-2xl overflow-hidden flex flex-col card-lift", className)}>
       <div className="relative h-44 w-full overflow-hidden shrink-0">
         <Image
           src={service.image}
-          alt={service.name}
+          alt={service.imageAlt}
           fill
           className="object-cover transition-transform duration-500 hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

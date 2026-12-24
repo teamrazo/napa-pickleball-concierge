@@ -85,7 +85,7 @@ main {
   @apply mx-auto w-full max-w-7xl px-6 md:px-8;
 }
 
-/* Hero panel — full-bleed with vineyard image + overlay */
+/* Hero panel: full-bleed with vineyard image + overlay */
 .hero-panel {
   position: relative;
   background-image:
@@ -225,7 +225,7 @@ main {
   display: inline-block;
   transition: letter-spacing 220ms ease, transform 220ms ease;
 }
-/* kinetic-text hover disabled — interfered with mega menu navigation *
+/* kinetic-text hover disabled because it interfered with mega menu navigation *
 .kinetic-text-disabled:hover {
   letter-spacing: 0.02em;
   transform: scaleY(1.02);
@@ -235,7 +235,7 @@ main {
 .scrollbar-hide { scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 
-/* Scroll-driven color morph — sections shift hue as they enter viewport */
+/* Scroll-driven color morph: sections shift hue as they enter viewport */
 @keyframes hue-enter {
   from { filter: saturate(0.7) brightness(0.97); }
   to   { filter: saturate(1) brightness(1); }
@@ -258,7 +258,7 @@ main {
   animation: icon-pop 380ms cubic-bezier(0.34,1.56,0.64,1) both;
 }
 
-/* Oversized UI — intentional large nav links */
+/* Oversized UI: intentional large nav links */
 .nav-oversized {
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   font-weight: 500;

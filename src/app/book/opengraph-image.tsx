@@ -28,10 +28,10 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 880 }}>
           <div style={{ color: "#C9A84C", fontSize: 24, letterSpacing: 6, textTransform: "uppercase" }}>
-            Book a Concierge Call
+            Contact the Concierge
           </div>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05 }}>
-            Start with one inquiry and let Napa take shape from there.
+            Call or email us today for a free quote on pricing.
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CalendarCheck, MapPin, Users, Wine, Map, Navigation, Waves, Bike, Mountain, Train, Home, Star } from "lucide-react";
+import { CalendarCheck, MapPin, Users, Wine, Car, UtensilsCrossed, Home, Wind } from "lucide-react";
 import { JsonLd } from "@/components/site/json-ld";
 import { ConciergeForm } from "@/components/site/concierge-form";
 import { ServiceCard } from "@/components/site/service-card";
@@ -8,71 +8,70 @@ import { TrustBar } from "@/components/site/trust-bar";
 import { MorphingBg } from "@/components/site/morphing-bg";
 import { ParallaxHero } from "@/components/site/parallax-hero";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { buildMetadata } from "@/lib/metadata";
-import { serviceTestimonials, services, siteUrl } from "@/lib/site-data";
+import { contactEmail, services, siteUrl } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "Napa & Sonoma Wine Country Concierge",
   description:
-    "Plan a better Napa and Sonoma trip with our local concierge team — wine cave experiences, restaurant reservations, car services, river cruises, pickleball, and more.",
+    "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience. Contact us today for a free quote on pricing.",
   path: "/",
 });
 
 const outcomeItems = [
   {
     icon: CalendarCheck,
-    headline: "Zero planning stress",
-    body: "One inquiry covers wine experiences, dining, car services, and activities across Napa and Sonoma.",
+    headline: "Over 17 years in Napa and Sonoma",
+    body: "We are a concierge services company with over 17 years of experience in the Napa and Sonoma Valleys.",
   },
   {
     icon: MapPin,
-    headline: "Insider access",
-    body: "Private caves, family-run estates, and tables most visitors never reach — curated by locals who know.",
+    headline: "Tailored to your visit",
+    body: "We provide concierge services tailored to your requests and goals when you visit Wine Country in Northern California.",
   },
   {
     icon: Users,
-    headline: "One team covers everything",
-    body: "24-hour response guarantee. Our concierge team handles every moving piece from arrival to departure.",
+    headline: "One concierge contact",
+    body: "Email us with your dates, group, and plans. We will help with bookings, recommendations, and a free quote on pricing.",
   },
 ];
 
 const serviceHighlights = [
   {
-    icon: Wine,
-    label: "Winery & Cave Experiences",
-    desc: "Iconic estates, hidden-gem family vineyards, and exclusive private caves.",
-    href: "/services/wine-tours",
-  },
-  {
-    icon: Navigation,
-    label: "Car Services",
-    desc: "Designated driver in your vehicle or luxury chauffeured car for up to 4 guests.",
+    icon: Car,
+    label: "Designated Driver and Luxury Car Service",
+    desc: "Designated driver service or luxury car services, plus suggested itineraries for your group.",
     href: "/services/car-services",
   },
   {
-    icon: Waves,
-    label: "Napa River Boat Cruises",
-    desc: "Electric boat cruises with wine and charcuterie from Carneros and Cuttings Wharf.",
-    href: "/services/boat-rides",
+    icon: Wine,
+    label: "Wine Tasting Bookings",
+    desc: "We take care of wine tasting bookings for your visit.",
+    href: "/services/wine-tastings",
   },
   {
-    icon: Bike,
-    label: "Biking Across Wine Country",
-    desc: "Guided and unguided routes through Carneros, Yountville, Calistoga, and Napa.",
-    href: "/services/bicycle-rides",
+    icon: UtensilsCrossed,
+    label: "Dinner and Picnic Bookings",
+    desc: "Dinner reservations and picnic options arranged for your group.",
+    href: "/services/dinner-reservations",
   },
   {
     icon: Home,
-    label: "Airbnb & VRBO Services",
-    desc: "Pre-arrival pantry stocking, kitchen setup, catering, and delivery coordination.",
-    href: "/services/airbnb-vrbo-services",
+    label: "Vacation Lodging Help",
+    desc: "Grocery shopping for your vacation lodging, plus chef experiences at your Airbnb or VRBO.",
+    href: "/services/grocery-shopping",
   },
   {
-    icon: Train,
-    label: "Napa Valley Wine Train",
-    desc: "36 miles of scenic rail with gourmet dining — reservations and upgrades handled.",
-    href: "/services/wine-train",
+    icon: Wind,
+    label: "Balloon Rides",
+    desc: "A wonderful balloon ride for one, two, or many guests in the Napa Valley.",
+    href: "/services/balloon-rides",
+  },
+  {
+    icon: MapPin,
+    label: "Lodging, Spa, and River Recommendations",
+    desc: "Recommendations for lodging, spa treatments, and river excursions.",
+    href: "/services/lodging-recommendations",
   },
 ];
 
@@ -80,11 +79,11 @@ export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Napa Concierge",
-    email: "info@napasonomawinecountryconcierge.com",
+    name: "Napa & Sonoma Wine Country Concierge",
+    email: contactEmail,
     url: siteUrl,
     description:
-      "Wine country concierge planning for Napa Valley and Sonoma visitors seeking curated experiences.",
+      "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience.",
     areaServed: ["Napa Valley", "Sonoma County"],
     serviceArea: {
       "@type": "Place",
@@ -108,20 +107,26 @@ export default function HomePage() {
                 </span>
                 <div className="space-y-5">
                   <h1 className="kinetic-text font-display max-w-3xl text-5xl font-semibold text-balance md:text-7xl">
-                    The insider&apos;s way to experience Wine Country without doing all the planning.
+                    Concierge services for your visit to Napa and Sonoma.
                   </h1>
                   <p className="max-w-2xl text-lg leading-8 text-primary-foreground/80 md:text-xl">
-                    Our concierge team curates the tastings, private caves, car services, river cruises, and dining that turn a Napa or Sonoma trip into something effortless.
+                    We are a concierge services company with over 17 years of experience in the Napa and Sonoma Valleys. We provide concierge services tailored to your requests and goals when you visit Wine Country in Northern California.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-4">
                   <Button asChild size="lg" variant="gold" className="btn-shimmer btn-bounce">
-                    <Link href="/book">Book a Concierge Call</Link>
+                    <Link href="/book">Contact us for a free quote</Link>
                   </Button>
                   <Button asChild size="lg" variant="soft">
                     <Link href="/services">Explore All Services</Link>
                   </Button>
                 </div>
+                <p className="text-sm text-primary-foreground/80">
+                  Guest email:{" "}
+                  <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
+                    {contactEmail}
+                  </a>
+                </p>
               </div>
             </ParallaxHero>
             <div className="fade-up rounded-[1.75rem] bg-[#faf7f2]/95 border border-white/30 shadow-2xl shadow-black/20 p-4 text-foreground backdrop-blur-sm">
@@ -156,22 +161,25 @@ export default function HomePage() {
       <section className="section-shell py-12 md:py-20 scroll-morph">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="space-y-5">
-            <span className="text-sm tracking-[0.28em] text-primary uppercase">Why it works</span>
+            <span className="text-sm tracking-[0.28em] text-primary uppercase">About our company</span>
             <h2 className="font-display text-4xl font-semibold text-balance md:text-5xl">
-              You get the Wine Country experience you imagined — not the one you had to piece together.
+              Tailored concierge help for your Wine Country visit.
             </h2>
             <p className="text-lg leading-8 text-muted-foreground">
-              One local concierge team handles every piece: the right hotel, the table you couldn&apos;t get, the balloon at sunrise, the private wine cave, the designated driver, the pre-stocked Airbnb. You arrive and it&apos;s already done.
+              We can assist you with a driving company, whether it be designated driver service or luxury car services. We also assist with suggested itineraries tailored to your group&apos;s likes and requests.
             </p>
             <p className="text-lg leading-8 text-muted-foreground">
-              Our team has spent years building the relationships that get guests where they want to be — from SFO to a French Laundry table to a private cave tasting, all in one seamless trip across Napa and Sonoma.
+              We can take care of your bookings for wine tastings, dinner reservations, picnic options, grocery shopping for your vacation lodging, marriage proposals at wineries, and more. We have recommendations for lodging, spa treatments, balloon rides, river excursions, and chef experiences at your Airbnb or VRBO.
+            </p>
+            <p className="text-lg leading-8 text-muted-foreground">
+              Call or email us today for a free quote on pricing. We look forward to making your visit a memorable and enjoyable one. Cheers.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="relative rounded-2xl overflow-hidden h-52 col-span-2">
               <Image
-                src="/images/napa-valley.jpg"
-                alt="Napa Valley vineyards at golden hour"
+                src="/images/hero-vineyard.jpg"
+                alt="Vineyard rows and hills across Wine Country"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -179,8 +187,8 @@ export default function HomePage() {
             </div>
             <div className="relative rounded-2xl overflow-hidden h-40">
               <Image
-                src="/images/wine.jpg"
-                alt="Napa wine tasting"
+                src="/images/wine-tasting.jpg"
+                alt="Guests tasting grapes in a vineyard"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 50vw, 25vw"
@@ -188,8 +196,8 @@ export default function HomePage() {
             </div>
             <div className="relative rounded-2xl overflow-hidden h-40">
               <Image
-                src="/images/balloon.jpg"
-                alt="Hot air balloon over Napa Valley"
+                src="/images/guest-wisconsin.jpg"
+                alt="Guests posing in a vineyard with yellow wildflowers"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 50vw, 25vw"
@@ -202,9 +210,9 @@ export default function HomePage() {
       {/* SERVICE HIGHLIGHTS GRID */}
       <section className="section-shell py-12 md:py-16 scroll-morph">
         <div className="mb-10 space-y-4 max-w-2xl">
-          <span className="text-sm tracking-[0.28em] text-primary uppercase">What We Arrange</span>
+          <span className="text-sm tracking-[0.28em] text-primary uppercase">What we arrange</span>
           <h2 className="font-display text-4xl font-semibold text-balance md:text-5xl">
-            Wine Country, fully handled — from the first glass to the last mile.
+            Bookings, recommendations, and itineraries for your stay.
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -227,12 +235,12 @@ export default function HomePage() {
       </section>
 
       {/* SERVICES BENTO GRID */}
-      <section className="section-shell py-12 md:py-20 scroll-morph">
+      <section id="services" className="section-shell py-12 md:py-20 scroll-morph">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-4">
-            <span className="text-sm tracking-[0.28em] text-primary uppercase">Full Service Menu</span>
+            <span className="text-sm tracking-[0.28em] text-primary uppercase">Full service menu</span>
             <h2 className="font-display text-4xl font-semibold text-balance md:text-5xl">
-              Thirteen ways to make Wine Country smoother, richer, and far more memorable.
+              Concierge services for Napa and Sonoma guests.
             </h2>
           </div>
           <Button asChild variant="outline" className="btn-bounce shrink-0">
@@ -251,36 +259,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS — horizontal scroll */}
-      <section className="section-shell py-12 md:py-20 scroll-morph">
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl space-y-4">
-            <span className="text-sm tracking-[0.28em] text-primary uppercase">Guest Outcomes</span>
-            <h2 className="font-display text-4xl font-semibold text-balance md:text-5xl">
-              Real guests. Real results.
-            </h2>
+      {/* CONTACT */}
+      <section id="contact" className="section-shell py-12 md:py-20 scroll-morph">
+        <div className="glass-card rounded-[2rem] px-6 py-10 md:px-10 md:py-12">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div className="space-y-4">
+              <span className="text-sm tracking-[0.28em] text-primary uppercase">Contact</span>
+              <h2 className="font-display text-4xl font-semibold text-balance md:text-5xl">
+                Call or email us today for a free quote on pricing.
+              </h2>
+              <p className="text-lg leading-8 text-muted-foreground">
+                Guests can reach our concierge team by email. Tell us your dates, group size, and what you would like help arranging.
+              </p>
+              <p className="text-xl font-semibold">
+                <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
+                  {contactEmail}
+                </a>
+              </p>
+            </div>
+            <div className="rounded-2xl border border-primary/10 bg-white/80 p-6">
+              <ConciergeForm service="general-inquiry" dark />
+            </div>
           </div>
-          <p className="max-w-md text-muted-foreground">
-            When you hand off the logistics, you get to be fully present for the experience.
-          </p>
-        </div>
-        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 scrollbar-hide lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0 lg:mx-0 lg:px-0">
-          {serviceTestimonials.map((testimonial) => (
-            <Card key={testimonial.name} className="glass-card border-0 shrink-0 w-[85vw] sm:w-[60vw] lg:w-auto snap-start">
-              <CardContent className="space-y-4 p-6">
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="size-4 fill-accent text-accent" />
-                  ))}
-                </div>
-                <p className="text-lg leading-8 text-foreground">&ldquo;{testimonial.quote}&rdquo;</p>
-                <div>
-                  <p className="font-semibold">{testimonial.name}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.context}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
         </div>
       </section>
 
@@ -291,14 +291,19 @@ export default function HomePage() {
           <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="space-y-4">
               <h2 className="font-display text-4xl font-semibold text-balance md:text-5xl">
-                Start with the trip you want. Our team handles the details from there.
+                Call or email us today for a free quote on pricing.
               </h2>
               <p className="max-w-2xl text-lg leading-8 text-primary-foreground/80">
-                One inquiry is enough to begin building your perfect Napa or Sonoma experience.
+                We look forward to making your visit a memorable and enjoyable one. Cheers.
+              </p>
+              <p className="text-base">
+                <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
+                  {contactEmail}
+                </a>
               </p>
             </div>
             <Button asChild size="lg" variant="gold" className="btn-bounce shrink-0">
-              <Link href="/book">Start Planning Your Wine Country Experience</Link>
+              <Link href="/book">Send a concierge inquiry</Link>
             </Button>
           </div>
         </div>

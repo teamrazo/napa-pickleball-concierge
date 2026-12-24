@@ -5,23 +5,23 @@ import { X, Wine, Compass, Car } from 'lucide-react';
 
 const MESSAGES = [
   {
-    desktop: "Napa & Sonoma Wine Country — one concierge team handles everything.",
-    desktopCta: "Book a Concierge Call",
-    mobile: "Wine Country concierge — one call plans it all",
+    desktop: "Napa and Sonoma Wine Country concierge services, tailored to your visit.",
+    desktopCta: "Contact us for a free quote",
+    mobile: "Wine Country concierge for your visit",
     icon: Compass,
     href: '/book',
   },
   {
-    desktop: 'Private caves, iconic estates, hidden-gem family vineyards — all arranged for you.',
-    desktopCta: "Explore Wine Experiences",
-    mobile: 'Private caves & hidden-gem wineries',
+    desktop: 'Wine tasting bookings, dinner reservations, and picnic options arranged for you.',
+    desktopCta: "Explore wine tastings",
+    mobile: 'Wine tasting and dinner bookings',
     icon: Wine,
-    href: '/services/wine-tours',
+    href: '/services/wine-tastings',
   },
   {
-    desktop: 'Designated driver or luxury car service — we move your group through wine country worry-free.',
-    desktopCta: "Learn About Car Services",
-    mobile: 'Designated driver & luxury car service',
+    desktop: 'Designated driver or luxury car service for your Wine Country days.',
+    desktopCta: "Learn about car services",
+    mobile: 'Designated driver and luxury car service',
     icon: Car,
     href: '/services/car-services',
   },
@@ -59,8 +59,8 @@ export function HelloBar() {
           className={`transition-opacity duration-300 hover:underline inline-flex items-center gap-1.5 ${fading ? 'opacity-0' : 'opacity-100'}`}
         >
           <Icon className="inline size-4 shrink-0" />
-          <span className="hidden sm:inline">{msg.desktop} <span className="underline underline-offset-2 ml-1">→ {msg.desktopCta}</span></span>
-          <span className="sm:hidden">{msg.mobile} →</span>
+          <span className="hidden sm:inline">{msg.desktop} <span className="underline underline-offset-2 ml-1">{msg.desktopCta}</span></span>
+          <span className="sm:hidden">{msg.mobile}</span>
         </Link>
       </div>
       <button

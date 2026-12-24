@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
         pipelineId: PIPELINE_ID,
         pipelineStageId: STAGE_ID,
         contactId,
-        name: `${firstName} ${lastName ?? ""} — ${serviceSlug}`.trim(),
+        name: `${firstName} ${lastName ?? ""} - ${serviceSlug}`.trim(),
         status: "open",
         source: "Napa Concierge Website",
       }),
