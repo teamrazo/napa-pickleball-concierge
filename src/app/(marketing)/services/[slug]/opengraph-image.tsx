@@ -18,7 +18,7 @@ export default async function OpenGraphImage({ params }: ImageProps) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
 
-  const title = service?.name ?? "Napa Valley Concierge";
+  const title = service?.name ?? "Napa Sonoma Wine Country Concierge";
   const hook = service?.hook ?? "Your Napa Valley, Handled.";
 
   return new ImageResponse(
@@ -36,8 +36,8 @@ export default async function OpenGraphImage({ params }: ImageProps) {
           width: "100%",
         }}
       >
-        <div style={{ fontSize: 26, letterSpacing: 8, textTransform: "uppercase" }}>
-          Napa Concierge
+        <div style={{ fontSize: 28, letterSpacing: 2, textTransform: "uppercase" }}>
+          Napa Sonoma Wine Country Concierge
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 880 }}>
           <div style={{ color: "#C9A84C", fontSize: 24, letterSpacing: 6, textTransform: "uppercase" }}>

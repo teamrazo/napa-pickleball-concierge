@@ -1,10 +1,11 @@
 import { buildMetadata } from "@/lib/metadata";
-import { contactEmail } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { siteName } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy policy for Napa Concierge, including contact form handling and analytics consent expectations.",
+    "Privacy policy for Napa Sonoma Wine Country Concierge, including contact form handling and analytics consent expectations.",
   path: "/privacy",
 });
 
@@ -20,7 +21,7 @@ export default function PrivacyPage() {
         </div>
         <div className="prose-copy space-y-6">
           <p>
-            Napa Concierge collects the information you submit through the contact form so our concierge team
+            {siteName} collects the information you submit through the contact form so our concierge team
             can respond to your inquiry, coordinate requested services, and follow up about your Napa and Sonoma plans.
           </p>
           <p>
@@ -33,10 +34,8 @@ export default function PrivacyPage() {
             be connected later through Google Tag Manager.
           </p>
           <p>
-            To request an update or deletion of your submitted information, email{" "}
-            <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            To request an update or deletion of your submitted information, email or call us at{" "}
+            <ContactLinks linkClassName="text-primary" />
             .
           </p>
         </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ConciergeForm } from "@/components/site/concierge-form";
-import { contactEmail, services } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { services, siteName } from "@/lib/site-data";
 
 const footerLinks = [
   { href: "/", label: "Home" },
@@ -17,19 +18,15 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:items-start">
           <div className="space-y-5">
-            <Link href="/" className="font-display text-3xl font-semibold text-[#C9A84C]">
-              Napa Concierge
+            <Link href="/" className="font-display text-2xl sm:text-3xl font-semibold text-[#C9A84C] leading-tight block">
+              {siteName}
             </Link>
             <p className="max-w-xs text-base leading-7 text-white/65">
               Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience.
             </p>
             <div className="space-y-1.5 text-sm text-white/55">
-              <p className="text-white/80">Guest contact email</p>
-              <p>
-                <a className="text-[#C9A84C] underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
-              </p>
+              <p className="text-white/80">Guest contact</p>
+              <ContactLinks stacked linkClassName="text-[#C9A84C]" />
               <p>Call or email us today for a free quote on pricing.</p>
             </div>
             <nav className="flex flex-wrap gap-4 text-sm text-white/55">
@@ -40,7 +37,7 @@ export function Footer() {
               ))}
             </nav>
             <p className="text-sm text-white/35">
-              &copy; {new Date().getFullYear()} Napa Concierge. All rights reserved.
+              &copy; {new Date().getFullYear()} {siteName}. All rights reserved.
             </p>
           </div>
 

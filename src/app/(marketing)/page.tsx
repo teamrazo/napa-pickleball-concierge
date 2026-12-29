@@ -9,14 +9,20 @@ import { MorphingBg } from "@/components/site/morphing-bg";
 import { ParallaxHero } from "@/components/site/parallax-hero";
 import { Button } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
-import { contactEmail, services, siteUrl } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { contactEmail, contactPhoneTel, services, siteName, siteUrl } from "@/lib/site-data";
 
-export const metadata = buildMetadata({
-  title: "Napa & Sonoma Wine Country Concierge",
-  description:
-    "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience. Contact us today for a free quote on pricing.",
-  path: "/",
-});
+export const metadata = {
+  ...buildMetadata({
+    title: siteName,
+    description:
+      "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience. Contact us today for a free quote on pricing.",
+    path: "/",
+  }),
+  title: {
+    absolute: siteName,
+  },
+};
 
 const outcomeItems = [
   {
@@ -32,7 +38,7 @@ const outcomeItems = [
   {
     icon: Users,
     headline: "One concierge contact",
-    body: "Email us with your dates, group, and plans. We will help with bookings, recommendations, and a free quote on pricing.",
+    body: "Email or call us with your dates, group, and plans. We will help with bookings, recommendations, and a free quote on pricing.",
   },
 ];
 
@@ -79,8 +85,9 @@ export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Napa & Sonoma Wine Country Concierge",
+    name: siteName,
     email: contactEmail,
+    telephone: contactPhoneTel,
     url: siteUrl,
     description:
       "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience.",
@@ -103,7 +110,7 @@ export default function HomePage() {
             <ParallaxHero>
               <div className="fade-up space-y-7">
                 <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs tracking-[0.3em] uppercase">
-                  Napa &amp; Sonoma Wine Country Concierge
+                  {siteName}
                 </span>
                 <div className="space-y-5">
                   <h1 className="kinetic-text font-display max-w-3xl text-5xl font-semibold text-balance md:text-7xl">
@@ -122,10 +129,8 @@ export default function HomePage() {
                   </Button>
                 </div>
                 <p className="text-sm text-primary-foreground/80">
-                  Guest email:{" "}
-                  <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                    {contactEmail}
-                  </a>
+                  Email or call us:{" "}
+                  <ContactLinks linkClassName="text-primary-foreground" />
                 </p>
               </div>
             </ParallaxHero>
@@ -169,7 +174,7 @@ export default function HomePage() {
               We can assist you with a driving company, whether it be designated driver service or luxury car services. We also assist with suggested itineraries tailored to your group&apos;s likes and requests.
             </p>
             <p className="text-lg leading-8 text-muted-foreground">
-              We can take care of your bookings for wine tastings, dinner reservations, picnic options, grocery shopping for your vacation lodging, marriage proposals at wineries, and more. We have recommendations for lodging, spa treatments, balloon rides, river excursions, and chef experiences at your Airbnb or VRBO.
+              We can take care of your bookings for wine tastings, dinner reservations, picnic options, grocery shopping for your vacation lodging, marriage proposals at wineries, and more. We have recommendations for lodging, spa treatments, balloon rides, river excursions, and chef experiences at your Airbnb or VRBO. We can also arrange bike rentals and guided e-bike tours through Napa Valley, including Yountville, St. Helena, and Napa.
             </p>
             <p className="text-lg leading-8 text-muted-foreground">
               Call or email us today for a free quote on pricing. We look forward to making your visit a memorable and enjoyable one. Cheers.
@@ -269,12 +274,10 @@ export default function HomePage() {
                 Call or email us today for a free quote on pricing.
               </h2>
               <p className="text-lg leading-8 text-muted-foreground">
-                Guests can reach our concierge team by email. Tell us your dates, group size, and what you would like help arranging.
+                Guests can email or call us. Tell us your dates, group size, and what you would like help arranging.
               </p>
               <p className="text-xl font-semibold">
-                <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
+                <ContactLinks linkClassName="text-primary" />
               </p>
             </div>
             <div className="rounded-2xl border border-primary/10 bg-white/80 p-6">
@@ -297,9 +300,7 @@ export default function HomePage() {
                 We look forward to making your visit a memorable and enjoyable one. Cheers.
               </p>
               <p className="text-base">
-                <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
+                <ContactLinks />
               </p>
             </div>
             <Button asChild size="lg" variant="gold" className="btn-bounce shrink-0">

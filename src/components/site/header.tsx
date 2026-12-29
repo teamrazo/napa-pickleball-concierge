@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, X, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { contactEmail, services } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { services, siteName } from "@/lib/site-data";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -12,9 +13,9 @@ export function Header() {
   return (
     <header className="border-b border-primary/10 bg-[#faf7f2]/95 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="font-display text-xl font-semibold text-primary shrink-0">
-            Napa Concierge
+        <div className="flex items-center justify-between gap-3 min-h-16 py-2">
+          <Link href="/" className="font-display text-sm sm:text-base lg:text-lg font-semibold text-primary leading-tight max-w-[11.5rem] sm:max-w-[16rem] lg:max-w-xs">
+            {siteName}
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8 text-sm tracking-[0.15em]">
@@ -61,9 +62,7 @@ export function Header() {
                       <p className="font-display text-base font-semibold text-primary leading-snug">
                         Call or email us today for a free quote on pricing.
                       </p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {contactEmail}
-                      </p>
+                      <ContactLinks stacked className="mt-1 text-xs text-muted-foreground" />
                     </div>
                     <Button asChild size="sm" className="w-full" onClick={() => setServicesOpen(false)}>
                       <Link href="/book">Send an inquiry</Link>
@@ -114,7 +113,7 @@ export function Header() {
           ))}
           <div className="pt-2 border-t border-primary/10">
             <Link href="/#contact" className="block px-3 py-2 text-sm uppercase tracking-wider text-foreground hover:text-primary" onClick={() => setMobileOpen(false)}>Contact</Link>
-            <a href={`mailto:${contactEmail}`} className="block px-3 py-2 text-sm text-primary" onClick={() => setMobileOpen(false)}>{contactEmail}</a>
+            <ContactLinks stacked className="px-3 py-2 text-sm text-primary" linkClassName="block" />
             <Link href="/book" className="block px-3 py-2 text-sm uppercase tracking-wider text-foreground hover:text-primary" onClick={() => setMobileOpen(false)}>Inquire</Link>
           </div>
           <div className="pt-2">

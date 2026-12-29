@@ -5,9 +5,9 @@ import { X, Wine, Compass, Car } from 'lucide-react';
 
 const MESSAGES = [
   {
-    desktop: "Napa and Sonoma Wine Country concierge services, tailored to your visit.",
+    desktop: "Napa Sonoma Wine Country Concierge services, tailored to your visit.",
     desktopCta: "Contact us for a free quote",
-    mobile: "Wine Country concierge for your visit",
+    mobile: "Napa Sonoma Wine Country Concierge",
     icon: Compass,
     href: '/book',
   },

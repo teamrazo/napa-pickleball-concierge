@@ -1,10 +1,11 @@
 import { buildMetadata } from "@/lib/metadata";
-import { contactEmail } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { siteName } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "Terms of Service",
   description:
-    "Terms of service for Napa Concierge covering inquiry handling, service coordination, and third-party experience providers.",
+    "Terms of service for Napa Sonoma Wine Country Concierge covering inquiry handling, service coordination, and third-party experience providers.",
   path: "/terms",
 });
 
@@ -20,7 +21,7 @@ export default function TermsPage() {
         </div>
         <div className="prose-copy space-y-6">
           <p>
-            Napa Concierge provides planning support, local recommendations, and booking coordination
+            {siteName} provides planning support, local recommendations, and booking coordination
             for Napa and Sonoma Wine Country experiences. Submitting an inquiry does not guarantee a reservation until availability
             is confirmed and any required booking steps are completed.
           </p>
@@ -30,10 +31,8 @@ export default function TermsPage() {
             service delivery remain subject to each provider&apos;s terms. Contact us for pricing.
           </p>
           <p>
-            For questions about these terms or a current inquiry, contact{" "}
-            <a className="text-primary underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
-              {contactEmail}
-            </a>
+            For questions about these terms or a current inquiry, email or call us at{" "}
+            <ContactLinks linkClassName="text-primary" />
             .
           </p>
         </div>

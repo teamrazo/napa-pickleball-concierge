@@ -7,7 +7,8 @@ import { ServiceCard } from "@/components/site/service-card";
 import { TrustBar } from "@/components/site/trust-bar";
 import { Badge } from "@/components/ui/badge";
 import { buildMetadata } from "@/lib/metadata";
-import { contactEmail, getServiceBySlug, services, siteUrl } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { contactEmail, contactPhoneTel, getServiceBySlug, services, siteName, siteUrl } from "@/lib/site-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -45,8 +46,9 @@ export default async function ServicePage({ params }: PageProps) {
     areaServed: ["Napa Valley", "Sonoma County"],
     provider: {
       "@type": "LocalBusiness",
-      name: "Napa Concierge",
+      name: siteName,
       email: contactEmail,
+      telephone: contactPhoneTel,
       url: siteUrl,
     },
   };
@@ -112,9 +114,7 @@ export default async function ServicePage({ params }: PageProps) {
 
               <p className="text-sm text-white/75">
                 Call or email us today for a free quote on pricing:{" "}
-                <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
+                <ContactLinks />
               </p>
             </div>
 
@@ -131,9 +131,38 @@ export default async function ServicePage({ params }: PageProps) {
 
         <TrustBar
           className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/22 px-6 py-4 text-white"
-          items={["Napa and Sonoma Wine Country", "Over 17 years of experience", "Contact us for pricing"]}
+          items={["Napa Sonoma Wine Country Concierge", "Over 17 years of experience", "Contact us for pricing"]}
         />
       </section>
+
+      {service.gallery && service.gallery.length > 0 && (
+        <section className="section-shell py-16">
+          <div className="mb-8 space-y-3 max-w-3xl">
+            <span className="text-sm tracking-[0.28em] text-primary uppercase">Pono Wine Excursions</span>
+            <h2 className="font-display text-3xl font-semibold text-balance md:text-4xl">
+              Napa River Boat Excursions with Pono Wines
+            </h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {service.gallery.map((photo) => (
+              <figure key={photo.src} className="overflow-hidden rounded-2xl border border-primary/10 bg-white/80">
+                <div className="relative h-64">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-sm font-medium text-foreground">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Related services */}
       {relatedServices.length > 0 && (

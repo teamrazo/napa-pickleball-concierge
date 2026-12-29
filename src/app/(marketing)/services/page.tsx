@@ -3,7 +3,8 @@ import { ServiceCard } from "@/components/site/service-card";
 import { TrustBar } from "@/components/site/trust-bar";
 import { Button } from "@/components/ui/button";
 import { buildMetadata } from "@/lib/metadata";
-import { contactEmail, services } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { services } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "All Services",
@@ -26,7 +27,7 @@ export default function ServicesPage() {
                 Concierge services tailored to your visit to Wine Country.
               </h1>
               <p className="max-w-2xl text-lg leading-8 text-primary-foreground/80">
-                We can assist with designated driver or luxury car service, suggested itineraries, wine tastings, dinner reservations, picnic options, grocery shopping for vacation lodging, marriage proposals at wineries, and recommendations for lodging, spa treatments, balloon rides, river excursions, and chef experiences.
+                We can assist with designated driver or luxury car service, suggested itineraries, wine tastings, dinner reservations, picnic options, grocery shopping for vacation lodging, marriage proposals at wineries, and recommendations for lodging, spa treatments, balloon rides, river excursions, and chef experiences. We can also arrange bike rentals and guided e-bike tours through Napa Valley, including Yountville, St. Helena, and Napa.
               </p>
             </div>
             <div className="rounded-[1.5rem] border border-white/12 bg-white/10 p-6">
@@ -35,9 +36,7 @@ export default function ServicesPage() {
                 Call or email us today for a free quote on pricing.
               </p>
               <p className="mt-2 text-base">
-                <a className="underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
+                <ContactLinks />
               </p>
               <Button asChild variant="gold" className="mt-5 w-full">
                 <Link href="/book">Send an inquiry</Link>

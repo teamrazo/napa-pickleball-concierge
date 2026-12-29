@@ -4,7 +4,8 @@ import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { contactEmail } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { contactEmail, contactPhoneDisplay } from "@/lib/site-data";
 
 interface ConciergeFormProps {
   service?: string;
@@ -145,7 +146,7 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
       )}
 
       {status === "error" && (
-        <p className={errorClass}>Something went wrong. Please try again or email {contactEmail}.</p>
+        <p className={errorClass}>Something went wrong. Please try again or email {contactEmail} or call {contactPhoneDisplay}.</p>
       )}
 
       <Button
@@ -158,7 +159,9 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
         {status === "loading" ? "Sending..." : "Plan My Wine Country Experience"}
       </Button>
 
-      <p className={subtextClass}>No obligation. Email {contactEmail} with any questions.</p>
+      <p className={subtextClass}>
+        No obligation. Email or call us at <ContactLinks /> with any questions.
+      </p>
     </form>
   );
 }

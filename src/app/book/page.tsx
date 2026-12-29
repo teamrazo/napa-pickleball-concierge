@@ -3,7 +3,8 @@ import { CheckCircle2 } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
 import { ConciergeForm } from "@/components/site/concierge-form";
 import { TrustBar } from "@/components/site/trust-bar";
-import { contactEmail } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { siteName } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
   title: "Contact the Concierge",
@@ -43,7 +44,7 @@ export default function BookPage() {
         <div className="relative z-10 mx-auto max-w-5xl w-full px-4 sm:px-6 lg:px-8 py-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-white space-y-6">
-              <p className="text-xs uppercase tracking-widest text-[#C9A84C]">Napa and Sonoma Wine Country Concierge</p>
+              <p className="text-xs uppercase tracking-widest text-[#C9A84C]">{siteName}</p>
               <h1 className="font-display text-4xl sm:text-5xl font-semibold leading-tight">
                 Call or email us today for a free quote on pricing.
               </h1>
@@ -51,9 +52,7 @@ export default function BookPage() {
                 Tell our team what you have in mind: designated driver or luxury car service, wine tastings, dinner reservations, grocery shopping for your vacation lodging, or recommendations for balloon rides, river excursions, and chef experiences.
               </p>
               <p className="text-lg">
-                <a className="text-[#C9A84C] underline underline-offset-4" href={`mailto:${contactEmail}`}>
-                  {contactEmail}
-                </a>
+                <ContactLinks linkClassName="text-[#C9A84C]" />
               </p>
               <ul className="space-y-3 text-sm text-white/75">
                 {guarantees.map((item) => (
@@ -75,7 +74,7 @@ export default function BookPage() {
 
         <TrustBar
           className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/25 px-6 py-4 text-white"
-          items={["Napa and Sonoma Wine Country", "Over 17 years of experience", "Contact us for pricing"]}
+          items={["Napa Sonoma Wine Country Concierge", "Over 17 years of experience", "Contact us for pricing"]}
         />
       </section>
     </main>

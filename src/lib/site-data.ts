@@ -1,6 +1,14 @@
 export const siteUrl = "https://napasonomawinecountryconcierge.com";
-export const siteName = "Napa Concierge";
+export const siteName = "Napa Sonoma Wine Country Concierge";
 export const contactEmail = "deb@conciergenapasonoma.com";
+export const contactPhoneDisplay = "707-732-3692";
+export const contactPhoneTel = "+17077323692";
+
+export interface ServiceGalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
 
 export interface Service {
   slug: string;
@@ -15,6 +23,7 @@ export interface Service {
   image: string;
   imageAlt: string;
   whatYouGet: string[];
+  gallery?: ServiceGalleryImage[];
 }
 
 export const services: Service[] = [
@@ -57,6 +66,7 @@ export const services: Service[] = [
     whatYouGet: [
       "Itineraries tailored to your group's likes and requests",
       "Help matching tastings, meals, and activities to your visit",
+      "Bike rentals and guided e-bike tours through Napa Valley, including Yountville, St. Helena, and Napa",
       "One concierge contact for the plans you want arranged",
     ],
   },
@@ -179,7 +189,7 @@ export const services: Service[] = [
       "Lodging recommendations for Napa and Sonoma Wine Country visitors. Contact us today for a free quote on pricing.",
     related: ["grocery-shopping", "spa-treatments", "suggested-itineraries"],
     image: "/images/lodging-recommendations.jpg",
-    imageAlt: "Outdoor dining table set on a vacation rental deck",
+    imageAlt: "Vineyard valley overlook across Wine Country hills",
     whatYouGet: [
       "Lodging recommendations for your dates and group",
       "Stay details coordinated with tastings, dining, and transportation",
@@ -200,7 +210,7 @@ export const services: Service[] = [
       "Spa treatment recommendations for Napa and Sonoma visitors. Contact us today for a free quote on pricing.",
     related: ["lodging-recommendations", "suggested-itineraries", "dinner-reservations"],
     image: "/images/spa-treatments.jpg",
-    imageAlt: "Ivy covered Wine Country estate in Sonoma",
+    imageAlt: "Dark wine grape clusters hanging on the vine in Wine Country",
     whatYouGet: [
       "Spa treatment recommendations for your visit",
       "Timing coordinated with the rest of your itinerary",
@@ -230,23 +240,40 @@ export const services: Service[] = [
   },
   {
     slug: "river-excursions",
-    name: "River Excursions",
-    eyebrow: "On the Water",
-    hook: "Recommendations for river excursions while you visit Wine Country.",
-    heroTitle: "River excursions for your visit.",
+    name: "Napa River Boat Excursions with Pono Wines",
+    eyebrow: "Pono Wine Excursions",
+    hook: "Napa River Boat Excursions with Pono Wines.",
+    heroTitle: "Napa River Boat Excursions with Pono Wines.",
     subheadline:
-      "We have recommendations for river excursions in Wine Country.",
+      "Pono Wine Excursions for your visit to Wine Country.",
     intro:
-      "We have great recommendations for lodging, spa treatments, balloon rides, river excursions, and chef experiences at your Airbnb or VRBO. Contact us and we will help you choose what fits your group.",
+      "We have great recommendations for river excursions, including Napa River Boat Excursions with Pono Wines. Contact us and we will help you choose what fits your group.",
     metaDescription:
-      "River excursion recommendations for Napa and Sonoma visitors. Contact us today for a free quote on pricing.",
+      "Napa River Boat Excursions with Pono Wines. Contact us today for a free quote on pricing.",
     related: ["balloon-rides", "suggested-itineraries", "picnic-bookings"],
-    image: "/images/river-excursions.jpg",
-    imageAlt: "Wide view across Wine Country vineyards and hills",
+    image: "/images/napa-river-boat-excursion-pono-wines-2.jpg",
+    imageAlt: "Guests waving from a white boat on the Napa River",
     whatYouGet: [
-      "River excursion recommendations for your group",
-      "Timing coordinated with tastings, meals, and transportation",
+      "Pono Wine Excursions arranged for your group",
+      "Napa River Boat Excursions with Pono Wines",
       "Contact us today for a free quote on pricing",
+    ],
+    gallery: [
+      {
+        src: "/images/napa-river-boat-excursion-pono-wines-1.jpg",
+        alt: "Guests toasting with wine aboard a covered boat on the Napa River",
+        caption: "Pono Wine Excursions",
+      },
+      {
+        src: "/images/napa-river-boat-excursion-pono-wines-2.jpg",
+        alt: "A white boat with guests waving on the Napa River",
+        caption: "Napa River Boat Excursions with Pono Wines",
+      },
+      {
+        src: "/images/napa-river-boat-excursion-pono-wines-3.jpg",
+        alt: "Guests seated on a Napa River boat with a picnic box and wine glasses",
+        caption: "Pono Wine Excursions",
+      },
     ],
   },
   {

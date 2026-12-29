@@ -23,8 +23,8 @@ export default function OpenGraphImage() {
           width: "100%",
         }}
       >
-        <div style={{ fontSize: 26, letterSpacing: 8, textTransform: "uppercase" }}>
-          Napa Concierge
+        <div style={{ fontSize: 28, letterSpacing: 2, textTransform: "uppercase" }}>
+          Napa Sonoma Wine Country Concierge
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 880 }}>
           <div style={{ color: "#C9A84C", fontSize: 24, letterSpacing: 6, textTransform: "uppercase" }}>

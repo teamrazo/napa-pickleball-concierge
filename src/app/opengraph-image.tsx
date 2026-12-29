@@ -23,12 +23,12 @@ export default function OpenGraphImage() {
           width: "100%",
         }}
       >
-        <div style={{ fontSize: 26, letterSpacing: 8, textTransform: "uppercase" }}>
-          Napa Concierge
+        <div style={{ fontSize: 28, letterSpacing: 2, textTransform: "uppercase" }}>
+          Napa Sonoma Wine Country Concierge
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 860 }}>
-          <div style={{ color: "#C9A84C", fontSize: 28, letterSpacing: 6, textTransform: "uppercase" }}>
-            Napa and Sonoma Wine Country
+          <div style={{ color: "#C9A84C", fontSize: 24, letterSpacing: 2, textTransform: "uppercase" }}>
+            Napa Sonoma Wine Country Concierge
           </div>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05 }}>
             Concierge services for your visit to Napa and Sonoma.

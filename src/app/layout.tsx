@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lato, Playfair_Display } from "next/font/google";
 import { CookieBanner } from "@/components/site/cookie-banner";
 import { siteUrl } from "@/lib/metadata";
+import { siteName } from "@/lib/site-data";
 import "./globals.css";
 
 const lato = Lato({
@@ -21,12 +22,12 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Napa and Sonoma Wine Country Concierge | Napa Concierge",
-    template: "%s | Napa Concierge",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
   description:
     "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience. Contact us today for a free quote on pricing.",
-  applicationName: "Napa Concierge",
+  applicationName: siteName,
   keywords: [
     "Napa Valley concierge",
     "Sonoma concierge",
