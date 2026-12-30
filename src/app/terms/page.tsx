@@ -1,5 +1,4 @@
 import { buildMetadata } from "@/lib/metadata";
-import { ContactLinks } from "@/components/site/contact-links";
 import { siteName } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
@@ -31,9 +30,7 @@ export default function TermsPage() {
             service delivery remain subject to each provider&apos;s terms. Contact us for pricing.
           </p>
           <p>
-            For questions about these terms or a current inquiry, email or call us at{" "}
-            <ContactLinks linkClassName="text-primary" />
-            .
+            For questions about these terms or a current inquiry, email or call us using the guest contact details at the bottom of this page.
           </p>
         </div>
       </div>

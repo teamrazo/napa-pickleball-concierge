@@ -1,5 +1,4 @@
 import { buildMetadata } from "@/lib/metadata";
-import { ContactLinks } from "@/components/site/contact-links";
 import { siteName } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
@@ -34,9 +33,7 @@ export default function PrivacyPage() {
             be connected later through Google Tag Manager.
           </p>
           <p>
-            To request an update or deletion of your submitted information, email or call us at{" "}
-            <ContactLinks linkClassName="text-primary" />
-            .
+            To request an update or deletion of your submitted information, email or call us using the guest contact details at the bottom of this page.
           </p>
         </div>
       </div>

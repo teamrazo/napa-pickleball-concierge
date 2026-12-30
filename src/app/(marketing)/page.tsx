@@ -299,9 +299,6 @@ export default function HomePage() {
               <p className="max-w-2xl text-lg leading-8 text-primary-foreground/80">
                 We look forward to making your visit a memorable and enjoyable one. Cheers.
               </p>
-              <p className="text-base">
-                <ContactLinks />
-              </p>
             </div>
             <Button asChild size="lg" variant="gold" className="btn-bounce shrink-0">
               <Link href="/book">Send a concierge inquiry</Link>

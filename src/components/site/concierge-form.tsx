@@ -11,9 +11,15 @@ interface ConciergeFormProps {
   service?: string;
   compact?: boolean;
   dark?: boolean;
+  showContactHint?: boolean;
 }
 
-export function ConciergeForm({ service = "general-inquiry", compact = false, dark = false }: ConciergeFormProps) {
+export function ConciergeForm({
+  service = "general-inquiry",
+  compact = false,
+  dark = false,
+  showContactHint = true,
+}: ConciergeFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", message: "" });
 
@@ -159,9 +165,11 @@ export function ConciergeForm({ service = "general-inquiry", compact = false, da
         {status === "loading" ? "Sending..." : "Plan My Wine Country Experience"}
       </Button>
 
-      <p className={subtextClass}>
-        No obligation. Email or call us at <ContactLinks /> with any questions.
-      </p>
+      {showContactHint && (
+        <p className={subtextClass}>
+          No obligation. Email or call us at <ContactLinks /> with any questions.
+        </p>
+      )}
     </form>
   );
 }
