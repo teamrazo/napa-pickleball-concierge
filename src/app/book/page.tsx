@@ -3,7 +3,6 @@ import { CheckCircle2 } from "lucide-react";
 import { buildMetadata } from "@/lib/metadata";
 import { ConciergeForm } from "@/components/site/concierge-form";
 import { TrustBar } from "@/components/site/trust-bar";
-import { ContactLinks } from "@/components/site/contact-links";
 import { siteName } from "@/lib/site-data";
 
 export const metadata = buildMetadata({
@@ -50,9 +49,6 @@ export default function BookPage() {
               </h1>
               <p className="text-lg text-white/80 leading-relaxed">
                 Tell our team what you have in mind: designated driver or luxury car service, wine tastings, dinner reservations, grocery shopping for your vacation lodging, or recommendations for balloon rides, river excursions, and chef experiences.
-              </p>
-              <p className="text-lg">
-                <ContactLinks linkClassName="text-[#C9A84C]" />
               </p>
               <ul className="space-y-3 text-sm text-white/75">
                 {guarantees.map((item) => (
