@@ -54,7 +54,7 @@ export function Footer() {
 
           <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
             <p className="text-xs uppercase tracking-widest text-[#C9A84C] mb-1">Quick inquiry</p>
-            <ConciergeForm service="general-inquiry" compact showContactHint={false} />
+            <ConciergeForm service="general-inquiry" compact />
           </div>
         </div>
       </div>

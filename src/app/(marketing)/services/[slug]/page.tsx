@@ -122,7 +122,9 @@ export default async function ServicePage({ params }: PageProps) {
             <div className="rounded-2xl border border-white/15 bg-black/32 backdrop-blur p-6 lg:p-8">
               <p className="text-xs uppercase tracking-widest text-[#C9A84C] mb-1">No-obligation inquiry</p>
               <h2 className="font-display text-xl font-semibold text-white mb-4">
-                Ask our team about {service.name.toLowerCase()}
+                {service.slug === "river-excursions"
+                  ? "Ask our team about Napa River boat excursions with Pono Wines"
+                  : `Ask our team about ${service.name.toLowerCase()}`}
               </h2>
               <ConciergeForm service={service.slug} />
             </div>

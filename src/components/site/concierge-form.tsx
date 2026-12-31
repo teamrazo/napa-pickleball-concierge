@@ -4,21 +4,18 @@ import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ContactLinks } from "@/components/site/contact-links";
 import { contactEmail, contactPhoneDisplay } from "@/lib/site-data";
 
 interface ConciergeFormProps {
   service?: string;
   compact?: boolean;
   dark?: boolean;
-  showContactHint?: boolean;
 }
 
 export function ConciergeForm({
   service = "general-inquiry",
   compact = false,
   dark = false,
-  showContactHint = true,
 }: ConciergeFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [form, setForm] = useState({ firstName: "", lastName: "", email: "", phone: "", message: "" });
@@ -63,9 +60,6 @@ export function ConciergeForm({
 
   const titleClass = "font-display text-xl font-semibold mb-4 " +
     (dark ? "text-primary" : "text-white");
-
-  const subtextClass = "text-[11px] text-center " +
-    (dark ? "text-foreground/40" : "text-white/45");
 
   const errorClass = "text-sm " +
     (dark ? "text-red-600" : "text-red-300");
@@ -164,12 +158,6 @@ export function ConciergeForm({
         <Send className="size-4" />
         {status === "loading" ? "Sending..." : "Plan My Wine Country Experience"}
       </Button>
-
-      {showContactHint && (
-        <p className={subtextClass}>
-          No obligation. Email or call us at <ContactLinks /> with any questions.
-        </p>
-      )}
     </form>
   );
 }
