@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
         phone: phone ?? "",
         tags,
         customFields: [{ id: SERVICE_CF, field_value: serviceSlug }],
-        source: "Napa Concierge Website",
+        source: "Napa Sonoma Wine Country Concierge Website",
       }),
     });
 
@@ -57,9 +57,9 @@ export async function POST(req: NextRequest) {
         pipelineId: PIPELINE_ID,
         pipelineStageId: STAGE_ID,
         contactId,
-        name: `${firstName} ${lastName ?? ""} — ${serviceSlug}`.trim(),
+        name: `${firstName} ${lastName ?? ""} - ${serviceSlug}`.trim(),
         status: "open",
-        source: "Napa Concierge Website",
+        source: "Napa Sonoma Wine Country Concierge Website",
       }),
     });
 

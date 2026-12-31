@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lato, Playfair_Display } from "next/font/google";
 import { CookieBanner } from "@/components/site/cookie-banner";
 import { siteUrl } from "@/lib/metadata";
+import { siteName } from "@/lib/site-data";
 import "./globals.css";
 
 const lato = Lato({
@@ -21,17 +22,17 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Napa Valley Concierge | Napa Concierge",
-    template: "%s | Napa Valley Concierge",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
   description:
-    "Curated Napa Valley concierge planning for wine tours, restaurants, airport pickup, pickleball, and signature local experiences.",
-  applicationName: "Napa Concierge",
+    "Concierge services for guests visiting Napa and Sonoma Valleys, with over 17 years of experience. Contact us today for a free quote on pricing.",
+  applicationName: siteName,
   keywords: [
     "Napa Valley concierge",
-    "Napa wine tours",
-    "Carneros Inn pickleball",
-    "Napa lifestyle concierge",
+    "Sonoma concierge",
+    "Napa wine tasting bookings",
+    "Wine Country concierge",
   ],
 };
 

@@ -7,7 +7,8 @@ import { ServiceCard } from "@/components/site/service-card";
 import { TrustBar } from "@/components/site/trust-bar";
 import { Badge } from "@/components/ui/badge";
 import { buildMetadata } from "@/lib/metadata";
-import { getServiceBySlug, services, siteUrl } from "@/lib/site-data";
+import { ContactLinks } from "@/components/site/contact-links";
+import { contactEmail, contactPhoneTel, getServiceBySlug, services, siteName, siteUrl } from "@/lib/site-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -45,8 +46,9 @@ export default async function ServicePage({ params }: PageProps) {
     areaServed: ["Napa Valley", "Sonoma County"],
     provider: {
       "@type": "LocalBusiness",
-      name: "Napa Concierge",
-      email: "info@napasonomawinecountryconcierge.com",
+      name: siteName,
+      email: contactEmail,
+      telephone: contactPhoneTel,
       url: siteUrl,
     },
   };
@@ -55,13 +57,13 @@ export default async function ServicePage({ params }: PageProps) {
     <main id="main-content">
       <JsonLd data={jsonLd} />
 
-      {/* HERO — full viewport with real photo background */}
+      {/* HERO: full viewport with real photo background */}
       <section className="relative min-h-[100dvh] flex items-center">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
           <Image
             src={service.image}
-            alt={service.name}
+            alt={service.imageAlt}
             fill
             priority
             className="object-cover"
@@ -110,20 +112,19 @@ export default async function ServicePage({ params }: PageProps) {
                 </ul>
               </div>
 
-              {/* Testimonial */}
-              <blockquote className="border-l-2 border-[#C9A84C] pl-4">
-                <p className="text-sm text-white/68 italic leading-relaxed">&ldquo;{service.testimonial.quote}&rdquo;</p>
-                <footer className="mt-2 text-xs text-white/45">
-                  &mdash; {service.testimonial.name}, {service.testimonial.context}
-                </footer>
-              </blockquote>
+              <p className="text-sm text-white/75">
+                Call or email us today for a free quote on pricing:{" "}
+                <ContactLinks />
+              </p>
             </div>
 
             {/* Right: form */}
             <div className="rounded-2xl border border-white/15 bg-black/32 backdrop-blur p-6 lg:p-8">
               <p className="text-xs uppercase tracking-widest text-[#C9A84C] mb-1">No-obligation inquiry</p>
               <h2 className="font-display text-xl font-semibold text-white mb-4">
-                Ask our team about {service.name.toLowerCase()}
+                {service.slug === "river-excursions"
+                  ? "Ask our team about Napa River boat excursions with Pono Wines"
+                  : `Ask our team about ${service.name.toLowerCase()}`}
               </h2>
               <ConciergeForm service={service.slug} />
             </div>
@@ -132,9 +133,38 @@ export default async function ServicePage({ params }: PageProps) {
 
         <TrustBar
           className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/22 px-6 py-4 text-white"
-          items={["Napa & Sonoma Wine Country", "Locally Curated", "Book in 24 Hours"]}
+          items={["Napa Sonoma Wine Country Concierge", "Over 17 years of experience", "Contact us for pricing"]}
         />
       </section>
+
+      {service.gallery && service.gallery.length > 0 && (
+        <section className="section-shell py-16">
+          <div className="mb-8 space-y-3 max-w-3xl">
+            <span className="text-sm tracking-[0.28em] text-primary uppercase">Pono Wine Excursions</span>
+            <h2 className="font-display text-3xl font-semibold text-balance md:text-4xl">
+              Napa River Boat Excursions with Pono Wines
+            </h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {service.gallery.map((photo) => (
+              <figure key={photo.src} className="overflow-hidden rounded-2xl border border-primary/10 bg-white/80">
+                <div className="relative h-64">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-sm font-medium text-foreground">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Related services */}
       {relatedServices.length > 0 && (

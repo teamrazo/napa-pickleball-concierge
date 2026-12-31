@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteName } from "@/lib/site-data";
 
 export const siteUrl = "https://napasonomawinecountryconcierge.com";
 
@@ -28,7 +29,7 @@ export function buildMetadata({
       title,
       description,
       url,
-      siteName: "Napa Concierge",
+      siteName,
       locale: "en_US",
       type: "website",
       images: [
